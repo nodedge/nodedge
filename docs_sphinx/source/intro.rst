@@ -16,21 +16,19 @@ the modules of the package and examples illustrating their use.
 Installation
 ============
 
-The `nodedge` package can be installed using pip or the
-standard distutils/setuptools mechanisms.
+This independent fork uses Python 3.11 and PDM 2.29.8 for development.
+Install the prerequisites using the `PDM workflow guide
+<https://github.com/ludodo23/nodedge/blob/main/docs/development/pdm.md>`_,
+then run::
 
-To install using pip::
-
-  pip install nodedge
-
-
-Alternatively, to use setuptools, first `clone or download the source
-<https://github.com/nodedge/nodedge>`_.
-To install in your default python interpreter, use::
-
-  git clone git@github.com:nodedge/nodedge.git
+  git clone https://github.com/ludodo23/nodedge.git
   cd nodedge
-  python setup.py install --user
+  pdm use -f 3.11
+  pdm lock --check
+  pdm sync -G test -G dev
+  pdm run start
+
+The upstream PyPI package and installers are not releases of this fork.
 
 Getting started
 ===============

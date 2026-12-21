@@ -19,7 +19,7 @@ The initial scientific integration will target [Astro](https://github.com/ludodo
 
 ## Status and development
 
-This is a roadmap, not a claim that the target features already exist. Existing visual modelling, Python code generation and Dats analysis are inherited from upstream. PDM migration is in progress; see the [development workflow](docs/development/pdm.md). Lockfile and regression validation are pending.
+This is a roadmap, not a claim that the target features already exist. Existing visual modelling, Python code generation and Dats analysis are inherited from upstream. Dependencies and packaging use PDM with a committed lockfile. CI runs regression tests on Windows and Ubuntu with Python 3.11/3.12 and validates built distributions. See the [development workflow](docs/development/pdm.md) and [contribution guide](CONTRIBUTING.rst).
 
 - [Vision](VISION.md)
 - [Architecture](ARCHITECTURE.md)
@@ -29,13 +29,18 @@ This is a roadmap, not a claim that the target features already exist. Existing 
 
 ## Current installation and examples
 
-```bash
+Install Python 3.11 and PDM 2.29.8 first; see the [platform setup instructions](docs/development/pdm.md).
+
+```text
 git clone https://github.com/ludodo23/nodedge.git
 cd nodedge
-python -m pip install -r requirements/freeze/requirements_dev.txt
+pdm use -f 3.11
+pdm lock --check
+pdm sync -G test -G dev
+pdm run start
 ```
 
-This is the inherited installation procedure; compatibility with current Python versions has not yet been validated. See [examples](examples) for existing models and datasets. The upstream PyPI package is not a release of this independent fork.
+See [examples](examples) for existing models and datasets. The upstream PyPI package is not a release of this independent fork.
 
 ## Acknowledgements and license
 
