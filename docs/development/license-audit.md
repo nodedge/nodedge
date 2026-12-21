@@ -12,7 +12,7 @@ The following inventory matches pyproject.toml and the historical docs_sphinx/so
 
 | Package | Version | Historical license | Review |
 |---|---|---|---|
-| asammdf | 7.3.18 | LGPLv3+ | Copyleft distribution obligations |
+| asammdf | 7.4.0 | LGPLv3+ | Copyleft distribution obligations |
 | coloredlogs | 15.0.1 | MIT | Preserve notices |
 | npTDMS | 1.7.1 | LGPL (version to verify) | Copyleft distribution obligations |
 | numpy | 1.26.2 | BSD | Bundled native libraries |
@@ -38,7 +38,45 @@ Separate release blockers remain for the inherited application branding (includi
 
 Review Qt's LGPL/GPL/commercial alternatives and module-specific terms: https://www.qt.io/licensing/open-source-lgpl-obligations . For LGPL distribution, assess notices, corresponding library source availability, replacement/relinking rights and reverse-engineering allowances. A one-file PyInstaller executable must be evaluated against those requirements; do not assume dynamic linking alone establishes compliance. Inspect bundled BLAS, HDF5, compression libraries and other native components. Preserve their license texts. Future Astro and SMP integrations require independent review; they are not current runtime dependencies.
 
-## Release gate
+## Audit deliverables and distribution boundaries
+
+The M0 audit records repository evidence and distribution obligations; it is not
+release clearance. See the [locked runtime inventory](runtime-license-inventory.md)
+for the transitive runtime resolution and the [asset register](asset-license-inventory.md)
+for individual inherited media and datasets. Duplicate package versions can have
+different environment markers. The old Sphinx license tables describe an older
+development environment and must not be used as current runtime notices.
+
+| Distribution | Repository evidence | Required verification before publication |
+|---|---|---|
+| Python wheel | `pyproject.toml` packages `nodedge*`, SVG, QSS and palette files; dependencies are declared, not vendored by this configuration | Inspect built wheel; retain project and icon notices; check licenses of every dependency actually distributed alongside it |
+| Source archive | `MANIFEST.in` includes examples, documentation media and resource PNG/ICO files | Resolve the asset register as well as code notices; inspect archive contents rather than assuming wheel checks cover it |
+| Native executable | `nodedge.spec` collects package data plus entire resources and examples directories, and uses `resources/Icon.ico` | Inventory collected binaries, Qt modules/plugins and datasets; supply applicable notices and corresponding source/replacement arrangements; validate the actual build |
+
+For MIT, BSD and ISC components, preserve the applicable copyright, license and
+disclaimer texts in the distributed form required by each license. Do not replace
+dependency notices with this project's license. For LGPL components, document the
+exact library version, corresponding source availability, modifications and the
+recipient's ability to replace/relink the library. Review the actual Qt modules:
+some modules have GPL-only open-source terms. Qt's
+[official obligation guide](https://www.qt.io/development/open-source-lgpl-obligations)
+describes notices, source provision and replacement rights; dynamic linking alone
+does not complete this review.
+
+PyInstaller's [license documentation](https://pyinstaller.org/en/stable/license.html)
+describes its bundling exception, which does not waive dependency licenses.
+Check the `COPYING.txt` of the pinned 6.3.0 source before executable distribution;
+the current online guide is not evidence of the exact bundled version's terms.
+
+Release reviewers must attach an artifact-specific record: OS/Python, artifact
+filename and digest, installed dependency versions, collected license texts,
+native library inventory, asset permissions, and source/replacement instructions.
+License metadata alone is insufficient. Assign remaining artifact clearance to
+M7 packaging/release validation (#52 and #55); unresolved media permissions also
+block source archive publication. No platform-specific wheel inspection or legal
+clearance is claimed by this repository audit.
+
+## Publication checklist
 
 - [x] Identify original project license and credits.
 - [x] Inventory direct runtime dependencies from repository evidence.
