@@ -1,6 +1,6 @@
 # Target architecture
 
-Status: target design, not implemented. See [ADRs](docs/adr/README.md).
+Status: target design, with an initial [headless graph core and legacy scene bridge](docs/development/headless-core.md) implemented for M1. Editor ownership and execution migration remain pending. See [ADRs](docs/adr/README.md).
 
 ## Layers
 ```mermaid
