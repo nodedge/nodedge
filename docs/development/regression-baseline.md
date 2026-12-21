@@ -1,6 +1,9 @@
 # Regression baseline (#3)
 
-Status: pending first CI execution. No passing baseline is claimed.
+This document records the original #3 evidence plan; the pending entries below
+are historical placeholders, not the current CI status. For current setup
+instructions, use the [PDM workflow](pdm.md) and check the latest GitHub Actions
+run for the commit being reviewed.
 
 The PDM regression workflow runs the inherited pytest suite on Windows and Ubuntu, with Python 3.11 and 3.12. Tests and installation failures are blocking; Ruff and Mypy are diagnostic until inherited debt is classified. Qt uses offscreen mode; interactive GUI smoke tests remain manual.
 
@@ -26,7 +29,10 @@ pdm run lint
 pdm run typecheck
 ```
 
-If no lockfile exists, generate one with pdm lock and review it before committing. CI temporarily resolves a lock in that case, explicitly warning that the run is not yet reproducible. Once a reviewed lock is committed, remove the fallback in a follow-up change.
+The lockfile is now committed. A clean checkout must pass `pdm lock --check`;
+do not generate a replacement lock as part of normal setup. The legacy CI
+fallback for a missing lock remains in the workflow, but is not the documented
+contributor path.
 
 ## Acceptance
 
@@ -35,4 +41,5 @@ If no lockfile exists, generate one with pdm lock and review it before committin
 - No new regression is accepted without review.
 - A reviewed lockfile is committed for reproducible runs.
 
-No application source or inherited test expectations are changed by this PR.
+The original #3 change did not alter application source or inherited test
+expectations.

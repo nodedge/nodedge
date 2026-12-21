@@ -1,8 +1,10 @@
 # Installation
 
-You can install Nodedge in different ways.
+For this independent fork, use Python 3.11 and PDM 2.29.8 following the
+[development workflow](development/pdm.md). It includes Windows and Ubuntu
+setup, Qt system libraries, tests and build commands.
 
-**Download the installer**
+**Upstream installers (historical)**
 
 * Windows: [download latest release](https://github.com/nodedge/nodedge/releases/download/v0.3/NodedgeSetup.exe)
 * macOS: please bear with us, we are currently in the process of developing it!
@@ -11,18 +13,21 @@ You can install Nodedge in different ways.
 
 **Install from pip**
 
-Alternatively, you can install Nodedge form pip with:
+The upstream PyPI package below is not a release of this fork:
 ```
 pip install nodedge
 ```
 
 **Clone from GitHub**
 
-Alternatively, you can clone our project from [Github](https://github.com/nodedge/nodedge) and install the requirements with:
+After installing PDM, clone this fork and install the committed lockfile:
 ```
-git clone https://github.com/nodedge/nodedge nodedge
+git clone https://github.com/ludodo23/nodedge.git
 cd nodedge
-pip install -r .\requirements\freeze\requirements_dev.txt
+pdm use -f 3.11
+pdm lock --check
+pdm sync -G test -G dev
+pdm run start
 ```
 
 # Quick start examples
@@ -91,8 +96,8 @@ You can contribute to Nodedge in several ways:
 * [Donate]() to keep Nodedge core free and open-source, provide support for current features and implement new ones
 * [Submit your feedback](mailto:admin@nodedge.io). Share your goals and tell us how Nodedge can help
 * [Share example files](mailto:admin@nodedge.io)
-* Report bugs on [Nodedge issue tracker](https://github.com/nodedge/nodedge/issues)
-* Fix bugs and write documentation. To start contributing to Nodedge, you can check out the [guidelines for contributors](https://github.com/nodedge/nodedge/wiki)
+* Report bugs on [the fork's issue tracker](https://github.com/ludodo23/nodedge/issues)
+* Fix bugs and write documentation using the [PDM contribution workflow](development/pdm.md)
 
 For developing Nodedge, we recommend using PyCharm IDE. 
 You can find helpful information on how to install and set it up on [Nodedge Wiki](https://github.com/nodedge/nodedge/wiki/Pycharm-setup) and [PyCharm website](https://www.jetbrains.com/pycharm/).

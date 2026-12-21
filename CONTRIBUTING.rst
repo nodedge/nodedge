@@ -4,126 +4,65 @@
 Contributing
 ============
 
-Contributions are greatly appreciated! Every little bit
-helps, and credit will always be given.
+Report bugs, propose features and find work in the
+`fork's issue tracker <https://github.com/ludodo23/nodedge/issues>`_.
+For bugs, include your OS, Python and PDM versions, steps to reproduce and
+relevant logs. Discuss substantial features in an issue before implementation.
 
-You can contribute in many ways:
+Development setup
+-----------------
 
-Types of Contributions
-----------------------
+Use Python 3.11 and PDM 2.29.8. The package declares Python 3.10 through 3.12;
+CI tests Python 3.11 and 3.12 on Windows and Ubuntu.
 
-Report Bugs
-~~~~~~~~~~~
+The `PDM development workflow
+<https://github.com/ludodo23/nodedge/blob/main/docs/development/pdm.md>`_
+contains clean-checkout commands for Windows PowerShell and Ubuntu, Qt system
+dependencies, dependency updates, optional groups and troubleshooting.
 
-Report bugs in `Nodedge issues page <https://github.com/nodedge/nodedge/issues>`_.
+1. Fork the repository, clone your fork and enter its directory.
+2. Install PDM 2.29.8 using the platform instructions in the workflow guide.
+3. Select Python and install the committed lockfile::
 
-If you are reporting a bug, please include:
+       pdm use -f 3.11
+       pdm lock --check
+       pdm sync -G test -G dev
 
-* Your operating system name and version.
-* Any details about your local setup that might be helpful in troubleshooting.
-* Detailed steps to reproduce the bug.
+4. Create a branch for your change::
 
-Fix Bugs
-~~~~~~~~
+       git switch -c docs/short-description
 
-Look through the GitHub issues for bugs. Anything tagged with "bug" and "help
-wanted" is open to whoever wants to implement it.
+5. Make the change and run the relevant checks::
 
-Implement Features
-~~~~~~~~~~~~~~~~~~
+       pdm run test
+       pdm run lint
+       pdm run typecheck
+       pdm build
+       pdm run python tools/check_package_notices.py
 
-Look through the GitHub issues for features. Anything tagged with "enhancement"
-and "help wanted" is open to whoever wants to implement it.
+   Tests run with offscreen Qt. Use ``pdm run start`` in a desktop session for
+   GUI checks. Ruff and Mypy are currently diagnostic in CI; report their
+   findings separately from test failures. Run a specific test file with
+   ``pdm run test tests/node_test.py``.
 
-Write Documentation
-~~~~~~~~~~~~~~~~~~~
+6. Review your diff, commit the relevant files and push your branch to your
+   fork. Open a pull request against ``ludodo23/nodedge``.
 
-Nodedge could always use more documentation, whether as part of the
-official Nodedge docs, in docstrings, or even on the web in blog posts,
-articles, and such.
-
-Submit Feedback
-~~~~~~~~~~~~~~~
-
-The best way to send feedback is to file an issue at `Nodedge issues page <https://github.com/nodedge/nodedge/issues>`_.
-
-If you are proposing a feature:
-
-* Explain in detail how it would work;
-* Keep the scope as narrow as possible, to make it easier to implement;
-* Remember that this is a volunteer-driven project, and that contributions
-  are welcome :)
-
-Get Started!
-------------
-
-Ready to contribute? Here's how to set up `nodedge` for local development.
-
-1. Fork the `nodedge` repo on GitHub.
-2. Clone your fork locally::
-
-    $ git clone git@github.com:your_name_here/nodedge.git
-
-3. Install your local copy into a virtualenv. Assuming you have virtualenvwrapper installed, this is how you set up your fork for local development::
-
-    $ mkvirtualenv nodedge
-    $ cd nodedge/
-    $ pip install -r requirements_dev.txt
-    $ pre-commit install
-    $ pre-commit install --hook-type pre-push
-
-4. Create a branch for local development::
-
-    $ git checkout -b <feature/bugfix/refactor>/[name_of_your_contribution]
-
-   Now you can make your changes locally.
-
-5. When you're done making changes, check that your changes pass flake8 and the
-   tests, including testing other Python versions with tox::
-
-    $ python setup.py test or pytest
-    $ tox
-
-   To get flake8 and tox, just pip install them into your virtualenv.
-
-6. Commit your changes and push your branch to GitHub, following the `Commit guidelines <https://github.com/nodedge/nodedge/wiki/Commit-message-guidelines>`_::
-
-    $ git add .
-    $ git commit -m "Your detailed description of your changes."
-    $ git push origin name-of-your-bugfix-or-feature
-
-7. Submit a pull request through the GitHub website.
-
-Pull Request Guidelines
+Pull request guidelines
 -----------------------
 
-Before you submit a pull request, check that it meets these guidelines:
+* Explain the problem and resulting behavior, and use ``Closes #<number>``
+  for the issue addressed by the PR.
+* Add or update tests when behavior changes and update relevant documentation.
+* Record checks and any failures or unverified platforms. The regression
+  matrix and package validation must pass before merge.
+* Keep changes focused. Avoid unrelated reformatting of inherited code.
+* For dependency changes, review and commit both ``pyproject.toml`` and
+  ``pdm.lock``. Normal setup uses ``pdm sync`` without regenerating the lock.
+* Preserve third-party attribution and document new dependency or asset
+  licenses; see ``NOTICE.md`` and ``docs/development/license-audit.md``.
 
-1. The pull request should include tests.
-2. If the pull request adds functionality, the docs should be updated. Put
-   your new functionality into a function with a docstring, and add the
-   feature to the list in README.rst.
-3. The pull request should work for Python 3.6. Check
-   `Nodedge Travis pull requests build results page <https://travis-ci.org/github/nodedge/nodedge/pull_requests>`_
-   and make sure that the tests pass for all supported Python versions.
-
-Tips
-----
-
-To run a subset of tests::
-
-
-    $ pytest tests/node_test.py
-
-Deploying
----------
-
-A reminder for the maintainers on how to deploy.
-Make sure all your changes are committed (including an entry in HISTORY.rst).
-Nodedge uses `Semantic versioning <https://semver.org/>`_::
-
-$ bump2version patch # possible: major / minor / patch
-$ git push
-$ git push --tags
-
-Travis will then deploy to PyPI if tests pass.
+Release publication is handled by maintainers. A local ``pdm build`` creates
+artifacts without publishing them. The upstream PyPI package and installers
+are not releases of this fork; inherited release automation needs separate
+review before use.
