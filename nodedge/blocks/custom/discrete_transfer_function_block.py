@@ -7,7 +7,7 @@ from scipy import signal
 from scipy.signal import dlsim
 
 from nodedge.blocks.block import Block
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.blocks.block_exception import EvaluationError
 from nodedge.blocks.block_param import BlockParam, BlockParamType
 from nodedge.socket_type import SocketType
@@ -26,7 +26,6 @@ except NameError:
 
 @registerNode(OP_NODE_CUSTOM_DISCRETE_TRANSFER_FUNCTION)
 class DiscreteTransferFunctionBlock(Block):
-    icon = f""
     operationCode = OP_NODE_CUSTOM_DISCRETE_TRANSFER_FUNCTION
     operationTitle = "Discrete TF"
     contentLabel = "Discrete TF"

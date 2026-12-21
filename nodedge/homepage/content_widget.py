@@ -91,9 +91,13 @@ class HelpContentWidget(ContentWidget):
 
         view = QWebEngineView(self)
         view.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        view.load(QUrl("https://nodedge.io/#/tutorials"))
+        self.view = view
         self.layout.addWidget(view)
-        view.show()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self.view.url().isEmpty():
+            self.view.load(QUrl("https://nodedge.io/#/tutorials"))
 
 
 class FileToolButton(QToolButton):
@@ -124,39 +128,17 @@ class HomeContentWidget(ContentWidget):
         self.titleLayout.setAlignment(Qt.AlignTop)
         self.titleFrame.setLayout(self.titleLayout)
 
-        self.titleLabel = QLabel("©Nodedge")
+        self.titleLabel = QLabel("Nodedge")
         self.titleLabel.setAlignment(Qt.AlignLeft)
         self.titleLayout.addWidget(self.titleLabel)
         self.titleLabel.setObjectName("homeContentTitleLabel")
 
         self.subTitleLabel = QLabel(
-            "Integrated environment for next-generation scientific programming"
+            "Engineering & Simulation Workbench"
         )
         self.subTitleLabel.setAlignment(Qt.AlignLeft)
         self.titleLayout.addWidget(self.subTitleLabel)
         self.subTitleLabel.setObjectName("homeContentSubTitleLabel")
-
-        self.newsFrame = QFrame()
-        # self.newsFrame.setFixedHeight(100)
-        self.newsFrame.setSizePolicy(
-            QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum
-        )
-        self.newsLayout = QVBoxLayout()
-        # self.newsLayout.setSpacing(0)
-        self.newsLayout.setContentsMargins(0, 0, 0, 50)
-        self.newsFrame.setLayout(self.newsLayout)
-
-        self.newsLabel = QLabel("<b>News</b>")
-        self.newsLabel.setAlignment(Qt.AlignLeft)
-        self.newsLayout.addWidget(self.newsLabel)
-
-        # TODO: add link to Nodedge download page.
-        # urlLink = '<a href="https://github.com/nodedge/nodedge/releases/download/v0.4.0/NodedgeSetup.exe">Download it</a>'
-        self.newsContentLabel = QLabel(
-            "Nodedge has just released a new version. Download it now!"
-        )
-        self.newsContentLabel.setOpenExternalLinks(True)
-        self.newsLayout.addWidget(self.newsContentLabel)
 
         self.openFrame = QFrame()
         self.openFrame.setSizePolicy(
@@ -213,7 +195,6 @@ class HomeContentWidget(ContentWidget):
         self.createDatsRecentFilesWidget()
 
         self.layout.addWidget(self.titleFrame)
-        self.layout.addWidget(self.newsFrame)
         self.layout.addWidget(self.openFrame)
 
         self.datsRecentButtons = []

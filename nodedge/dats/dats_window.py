@@ -31,6 +31,7 @@ from nodedge.dats.signals_widget import SignalsWidget
 from nodedge.dats.workbooks_tab_widget import WorkbooksTabWidget
 from nodedge.dats.worksheets_tab_widget import WorksheetsTabWidget
 from nodedge.home_menu import MenuBar
+from nodedge.icon_registry import IconRegistry
 from nodedge.logger import setupLogging
 from nodedge.range_slider import RangeSlider
 from nodedge.utils import dumpException
@@ -343,6 +344,7 @@ class DatsWindow(QMainWindow):
             self.openLog,
             "Open a MF4 log",
             QKeySequence("Ctrl+O"),
+            icon_id="file.open",
         )
 
         self.aboutAct = self.createAction(
@@ -350,6 +352,7 @@ class DatsWindow(QMainWindow):
             self.about,
             "Show information about Nodedge",
             QKeySequence("Ctrl+H"),
+            icon_id="ui.about",
         )
 
         self.saveConfigAct = self.createAction(
@@ -357,6 +360,7 @@ class DatsWindow(QMainWindow):
             self.saveConfiguration,
             "Save plots configuration",
             QKeySequence("Ctrl+S"),
+            icon_id="file.save",
         )
 
         self.restoreConfigAct = self.createAction(
@@ -364,6 +368,7 @@ class DatsWindow(QMainWindow):
             self.restoreConfiguration,
             "Restore plots configuration",
             QKeySequence("Ctrl+R"),
+            icon_id="data.restore",
         )
 
         self.closeConfigAct = self.createAction(
@@ -371,6 +376,7 @@ class DatsWindow(QMainWindow):
             self.closeConfiguration,
             "Close plots configuration",
             QKeySequence("Ctrl+Shift+R"),
+            icon_id="ui.close_window",
         )
 
         self.addWorksheetAct = self.createAction(
@@ -378,6 +384,7 @@ class DatsWindow(QMainWindow):
             self.addWorksheet,
             "Add worksheet",
             QKeySequence("Ctrl+T"),
+            icon_id="data.add_sheet",
         )
 
         self.addWorkbookAct = self.createAction(
@@ -385,6 +392,7 @@ class DatsWindow(QMainWindow):
             self.addWorkbook,
             "Add workbook",
             QKeySequence("Ctrl+Shift+T"),
+            icon_id="data.add_book",
         )
 
         self.removeWorksheetAct = self.createAction(
@@ -392,6 +400,7 @@ class DatsWindow(QMainWindow):
             self.removeWorksheet,
             "Remove worksheet",
             QKeySequence("Ctrl+W"),
+            icon_id="data.remove_sheet",
         )
 
         self.removeWorkbookAct = self.createAction(
@@ -399,6 +408,7 @@ class DatsWindow(QMainWindow):
             self.removeWorkbook,
             "Remove workbook",
             QKeySequence("Ctrl+Shift+W"),
+            icon_id="data.remove_book",
         )
 
         self.addSubPlotAct = self.createAction(
@@ -406,6 +416,7 @@ class DatsWindow(QMainWindow):
             self.addSubPlot,
             "Add subplot",
             QKeySequence("Ctrl+Shift+P"),
+            icon_id="data.add_plot",
         )
 
         self.closeSubPlotAct = self.createAction(
@@ -413,6 +424,7 @@ class DatsWindow(QMainWindow):
             self.closeSubPlot,
             "Close subplot",
             QKeySequence("Ctrl+Alt+P"),
+            icon_id="ui.close_window",
         )
 
         self.delAct = self.createAction(
@@ -420,6 +432,7 @@ class DatsWindow(QMainWindow):
             self.deleteCurve,
             "Delete highlighted curve or last curve",
             QKeySequence("Del"),
+            icon_id="edit.delete",
         )
 
         self.createSignalAct = self.createAction(
@@ -427,6 +440,7 @@ class DatsWindow(QMainWindow):
             self.createSignal,
             "Create variable",
             QKeySequence("Ctrl+M"),
+            icon_id="data.variable",
         )
 
         self.modifySignalAct = self.createAction(
@@ -434,6 +448,7 @@ class DatsWindow(QMainWindow):
             self.modifySignal,
             "Modify variable",
             QKeySequence("Ctrl+Shift+M"),
+            icon_id="data.edit",
         )
         self.modifySignalAct.setEnabled(False)
 
@@ -442,6 +457,7 @@ class DatsWindow(QMainWindow):
             self.viewAll,
             "Fit to view",
             QKeySequence("Space"),
+            icon_id="view.fit",
         )
 
         self.takeScreenshotAct = self.createAction(
@@ -449,6 +465,7 @@ class DatsWindow(QMainWindow):
             self.onScreenshot,
             "Take screenshot",
             QKeySequence("Ctrl+Shift+Space"),
+            icon_id="file.screenshot",
         )
 
         self.closeLogAct = self.createAction(
@@ -456,10 +473,12 @@ class DatsWindow(QMainWindow):
             self.closeLog,
             "Close data file",
             QKeySequence("Ctrl+Shift+Delete"),
+            icon_id="ui.close_window",
         )
 
         self.helpAct = self.createAction(
-            "&Help", self.onHelp, "Help", QKeySequence("F1")
+            "&Help", self.onHelp, "Help", QKeySequence("F1"),
+            icon_id="ui.questions",
         )
 
     def onHelp(self):
@@ -567,6 +586,7 @@ class DatsWindow(QMainWindow):
         callback: Callable,
         statusTip: Optional[str] = None,
         shortcut: Union[None, str, QKeySequence] = None,
+        icon_id: Optional[str] = None,
     ) -> QAction:
         """
         Create an action for this window and add it to actions list.
@@ -583,6 +603,8 @@ class DatsWindow(QMainWindow):
         :return:
         """
         act = QAction(name, self)
+        if icon_id:
+            act.setIcon(IconRegistry.icon(icon_id))
         act.triggered.connect(callback)
 
         if statusTip is not None:
@@ -889,7 +911,7 @@ class DatsWindow(QMainWindow):
 
     def readSettings(self):
         settings = QSettings(self.companyName, self.productName)
-        self.recentFiles = list(settings.value("recent_files", []))
+        self.recentFiles = settings.value("recent_files", [], type=list) or []
 
     def writeSettings(self):
         self.writeRecentFilesSettings()

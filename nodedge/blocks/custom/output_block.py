@@ -4,7 +4,7 @@ from typing import List, Optional
 import numpy as np
 
 from nodedge.blocks.block import Block
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.blocks.block_exception import EvaluationError
 from nodedge.blocks.block_param import BlockParam, BlockParamType
 from nodedge.blocks.graphics_block import GraphicsBlock
@@ -17,7 +17,6 @@ np.set_printoptions(precision=2)
 
 @registerNode(OP_NODE_CUSTOM_OUTPUT)
 class OutputBlock(Block):
-    icon = f"{BLOCKS_ICONS_PATH}/output.png"
     operationCode = OP_NODE_CUSTOM_OUTPUT
     operationTitle = "Output"
     contentLabel = "Out"

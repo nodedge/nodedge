@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Node tree widget module containing
-:class:`~nodedge.node_tree_widget.NodeTreeWidget` class. """
+:class:`~nodedge.node_tree_widget.NodeTreeWidget` class."""
 
 import logging
 from typing import Optional
@@ -14,11 +14,12 @@ from PySide6.QtCore import (
     Qt,
     Signal,
 )
-from PySide6.QtGui import QDrag, QMouseEvent, QPixmap
+from PySide6.QtGui import QDrag, QIcon, QMouseEvent
 from PySide6.QtWidgets import QAbstractItemView, QTreeWidget, QTreeWidgetItem, QWidget
 
 from nodedge import DEBUG_ITEMS_PRESSED
-from nodedge.blocks.block_config import *
+from nodedge.blocks.block_config import BLOCKS, getClassFromOperationCode
+from nodedge.icon_registry import IconRegistry
 from nodedge.utils import dumpException, widgetsAt
 
 NODETREEWIDGET_MIMETYPE = "application/x-item"
@@ -81,13 +82,16 @@ class NodeTreeWidget(QTreeWidget):
         for key in keys:
             node = getClassFromOperationCode(key)
             self.addNode(
-                node.operationTitle, node.icon, node.operationCode, node.libraryTitle
+                node.operationTitle,
+                IconRegistry.for_block(node),
+                node.operationCode,
+                node.libraryTitle,
             )
 
     def addNode(
         self,
         name: str,
-        iconPath: Optional[str] = None,
+        iconPath: Optional[str | QIcon] = None,
         operationCode: int = 0,
         libraryName: str = "",
     ):
@@ -97,14 +101,11 @@ class NodeTreeWidget(QTreeWidget):
 
         item = QTreeWidgetItem()
         item.setText(0, name)
-        pixmap = QPixmap(iconPath) if iconPath else "."
-        # TODO: Investigate QIcon constructor
-        # item.setIcon(0, QIcon(pixmap))  # type: ignore
-        # item.setSizeHint(0, self.iconsSize)
+        icon = QIcon(iconPath) if iconPath else QIcon()
+        item.setIcon(0, icon)
 
         item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsDragEnabled)
 
-        item.setData(0, Qt.UserRole, pixmap)
         item.setData(0, Qt.UserRole + 1, operationCode)
 
         libraryName = libraryName.capitalize().replace("_", " ")
@@ -131,7 +132,9 @@ class NodeTreeWidget(QTreeWidget):
             self.__logger.debug(
                 f"Dragging text ({item.text(0)}) and code ({operationCode})"
             )
-            pixmap = QPixmap(item.data(0, Qt.UserRole))
+            if operationCode is None:
+                return
+            pixmap = item.icon(0).pixmap(32, 32)
 
             itemData = QByteArray()
             dataStream = QDataStream(itemData, QIODevice.WriteOnly)
@@ -146,7 +149,7 @@ class NodeTreeWidget(QTreeWidget):
             drag = QDrag(self)
             drag.setMimeData(mimeData)
             drag.setHotSpot(QPoint(pixmap.width() // 2, pixmap.height() // 2))
-            # drag.setPixmap(pixmap)
+            drag.setPixmap(pixmap)
 
             drag.exec_(Qt.MoveAction)
 

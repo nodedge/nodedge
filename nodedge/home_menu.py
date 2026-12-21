@@ -4,6 +4,8 @@ from PySide6.QtCore import QEvent, Signal
 from PySide6.QtGui import QEnterEvent, QMouseEvent
 from PySide6.QtWidgets import QMenu, QMenuBar
 
+from nodedge.icon_registry import IconRegistry
+
 logger = logging.getLogger(__name__)
 
 
@@ -12,6 +14,7 @@ class HomeMenu(QMenu):
 
     def __init__(self, parent):
         super(HomeMenu, self).__init__(parent)
+        self.setIcon(IconRegistry.icon("ui.home_page"))
         self._hovered = False
 
     def mousePressEvent(self, event: QMouseEvent) -> None:

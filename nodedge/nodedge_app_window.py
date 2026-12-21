@@ -2,12 +2,13 @@ import logging
 import os
 
 from PySide6.QtCore import QEasingCurve
-from PySide6.QtGui import QCloseEvent, QIcon, Qt
+from PySide6.QtGui import QCloseEvent, Qt
 from PySide6.QtWidgets import QMainWindow
 
 from nodedge.animated_stack_widget import AnimatedStackWidget
 from nodedge.dats.dats_window import DatsWindow
 from nodedge.homepage.homepage_window import HomePageWindow
+from nodedge.icon_registry import IconRegistry
 from nodedge.mdi_window import MdiWindow
 
 logger = logging.getLogger(__name__)
@@ -19,9 +20,7 @@ class NodedgeAppWindow(QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Nodedge")
-        icon = QIcon(
-            os.path.join(os.path.dirname(__file__), "../resources/nodedge_logo.png")
-        )
+        icon = IconRegistry.icon("ui.flow_chart")
         self.setWindowIcon(icon)
         self.mainWidget = AnimatedStackWidget()
         self.mainWidget.setTransitionSpeed(1000)

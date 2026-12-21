@@ -28,7 +28,11 @@ The historical inventory is not the current dependency closure. Review pdm.lock 
 
 ## Assets: unresolved release blocker
 
-resources/format_icons_files.py explicitly strips the prefix icons8-; resources/change_icons_color.py recolors icons. This is evidence of possible Icons8 provenance, not proof of permission or of provenance for every icon. No asset-specific license was identified in the repository tree. Inventory resources/black_icons, resources/white_icons, logos, backgrounds, documentation images and example datasets (including TDMS). Obtain original license/permission and attribution requirements or replace assets with documented permissively licensed alternatives. Do not assume root MIT covers third-party artwork. See https://icons8.com/license for terms to verify against acquisition history.
+The former black/white PNG and SVG catalogues, node sprites, PSDs and colour-conversion scripts were retired in #68. The old filename script stripped an Icons8 prefix. Do not recover those icons for redistribution without permission.
+
+The interface uses the SVG subset listed by `IconRegistry`. Files are copied verbatim from `package/icons/` in [lucide-static 0.468.0](https://registry.npmjs.org/lucide-static/-/lucide-static-0.468.0.tgz), SHA-256 `d87c47325f0b2ac3ad2d6f056889da32b8f1216eafe4ed6534bc02786effe8cc`. Verify with `npm pack --ignore-scripts lucide-static@0.468.0`, check the digest and compare each basename with the archive. Keep `LICENSES/Lucide.txt` from the [release](https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE) and `LICENSES/Feather.txt` from [Feather 4.29.2](https://github.com/feathericons/feather/blob/v4.29.2/LICENSE). The palette is applied at render time. CI checks the files and notices in both Python distributions.
+
+Separate release blockers remain for the inherited application branding (including the executable icon), backgrounds, documentation media and example datasets including TDMS. Preserve the originals for review. Obtain permission and attribution requirements or replace before release.
 
 ## Qt and native distribution
 

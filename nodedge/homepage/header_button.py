@@ -1,9 +1,10 @@
-from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QPushButton, QSizePolicy
+
+from nodedge.icon_registry import IconRegistry
 
 
 class HeaderIconButton(QPushButton):
-    def __init__(self, parent=None, iconFile=None, text=None):
+    def __init__(self, parent=None, iconId=None, text=None):
         super().__init__(parent)
         # self.setFlat(True)
         # self.setCheckable(True)
@@ -17,8 +18,8 @@ class HeaderIconButton(QPushButton):
             text = text.replace(" ", "")
             self.setObjectName(f"{text}Button")
 
-        self.icon = QIcon(iconFile)
-        self.setIcon(self.icon)
+        self.defaultIcon = IconRegistry.icon(iconId)
+        self.setIcon(self.defaultIcon)
 
 
 class HeaderTextButton(QPushButton):
@@ -35,17 +36,13 @@ class HeaderTextButton(QPushButton):
 
 
 class HeaderMenuIconButton(HeaderIconButton):
-    def __init__(self, parent=None, iconFile=None, text=None, toggleIconFile=None):
-        super().__init__(parent, iconFile, text)
+    def __init__(self, parent=None, iconId=None, text=None, toggleIconId=None):
+        super().__init__(parent, iconId, text)
         self.setCheckable(True)
         self.setFlat(True)
         self.toggled.connect(self.onToggled)
 
-        self.toggleIcon = QIcon(toggleIconFile)
+        self.toggleIcon = IconRegistry.icon(toggleIconId)
 
     def onToggled(self, checked):
-        self.setChecked(checked)
-        # if checked:
-        #     self.setIcon(self.toggleIcon)
-        # else:
-        #     self.setIcon(self.icon)
+        self.setIcon(self.toggleIcon if checked else self.defaultIcon)

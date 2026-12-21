@@ -22,10 +22,25 @@ jobs:
       - run: python -m twine check --strict dist/*
       - run: python tools/check_package_notices.py
       - name: Install wheel in clean environment
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_API: pyside6
         run: |
-          python -m venv /tmp/nodedge-wheel
-          /tmp/nodedge-wheel/bin/python -m pip install --no-deps dist/*.whl
-          /tmp/nodedge-wheel/bin/python -c "from importlib.metadata import distribution; d=distribution('nodedge'); assert any(e.name == 'nodedge' and e.group == 'console_scripts' for e in d.entry_points)"
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0
+          pdm export --prod -o "$RUNNER_TEMP/runtime.txt"
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install --require-hashes -r "$RUNNER_TEMP/runtime.txt"
+          python -m pip install --no-deps dist/*.whl
+          python -m pip check
+          cd "$RUNNER_TEMP"
+          python -I "$GITHUB_WORKSPACE/tools/check_wheel.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-screenshots
+          path: ${{ runner.temp }}/*.png
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: python-distributions

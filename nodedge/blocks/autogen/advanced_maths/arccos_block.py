@@ -5,7 +5,7 @@ from typing import List
 from numpy import arccos, array
 
 from nodedge.blocks.block import Block
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.blocks.block_exception import EvaluationError
 from nodedge.connector import SocketType
 
@@ -20,7 +20,6 @@ except NameError:
 
 @registerNode(OP_NODE_NUMPY_ARCCOS)
 class NumpyArccosBlock(Block):
-    icon = f"{BLOCKS_ICONS_PATH}/arccos_100.png"
     operationCode = OP_NODE_NUMPY_ARCCOS
     operationTitle = "Arccosine"
     contentLabel = ""

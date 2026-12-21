@@ -12,9 +12,11 @@ from nodedge.utils import butterLowpassFilter
 
 
 def test_butter_lowpass_filter():
-    inArr = np.zeros(100)
-    noise = np.random.normal(0, 0.1, 100)
-    inArr += noise
+    # A slow signal with a known, out-of-band component. Random endpoints can
+    # overshoot the input range because filtfilt extrapolates at the boundaries.
+    t = np.arange(200)
+    signal = np.sin(2 * np.pi * 0.01 * t)
+    inArr = signal + 0.5 * np.sin(2 * np.pi * 0.4 * t)
 
     outArr = butterLowpassFilter(inArr, 0.1, 1, 1)
 
@@ -33,3 +35,4 @@ def test_butter_lowpass_filter():
     assert np.greater_equal(outArr, np.min(inArr)).all()
     assert np.less_equal(outArr, np.max(inArr)).all()
     assert np.std(outArr) < np.std(inArr)
+    np.testing.assert_allclose(outArr[10:-10], signal[10:-10], atol=0.02)

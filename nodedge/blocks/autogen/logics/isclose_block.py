@@ -5,7 +5,7 @@ from typing import List
 from numpy import array, isclose
 
 from nodedge.blocks.block import Block
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.blocks.block_exception import EvaluationError
 from nodedge.connector import SocketType
 
@@ -20,7 +20,6 @@ except NameError:
 
 @registerNode(OP_NODE_NUMPY_IS_CLOSE)
 class NumpyIsCloseBlock(Block):
-    icon = f"{BLOCKS_ICONS_PATH}/approximately_equal_100.png"
     operationCode = OP_NODE_NUMPY_IS_CLOSE
     operationTitle = "Is close"
     contentLabel = ">="

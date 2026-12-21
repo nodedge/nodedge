@@ -22,6 +22,7 @@ def build() -> None:
         f'--add-data="{resources_src}{os.pathsep}{resources_src}" '
         f'--add-data="{examples_src}{os.pathsep}{examples_src}" '
         f'--version-file="{version_file_path}" '
+        f"--collect-data=nodedge "
         f"--onefile "
         f"--windowed "
         f"--noconfirm "

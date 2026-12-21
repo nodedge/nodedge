@@ -1,6 +1,8 @@
 from PySide6.QtGui import Qt
 from PySide6.QtWidgets import QPushButton
 
+from nodedge.icon_registry import IconRegistry
+
 
 class MenuButton(QPushButton):
     def __init__(self, parent=None, icon=None, text=None):
@@ -9,10 +11,8 @@ class MenuButton(QPushButton):
         self.setFlat(True)
         self.setObjectName(f"{text.lower()}MenuButton")
 
-        # if isinstance(icon, str):
-        #     icon = QIcon(icon)
-        # icon = QIcon(icon)
-        # self.setIcon(icon)
+        if icon:
+            self.setIcon(IconRegistry.icon(icon))
 
         self.setFixedHeight(40)
 

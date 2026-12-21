@@ -1,7 +1,4 @@
-import os
-
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -13,6 +10,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from nodedge.icon_registry import IconRegistry
 from nodedge.scene_simulator import SolverConfiguration
 
 
@@ -22,9 +20,7 @@ class SolverDialog(QDialog):
     def __init__(self, solverConfig: SolverConfiguration):
         super(SolverDialog, self).__init__()
         self.setWindowTitle("Solver")
-        self.icon = QIcon(
-            os.path.join(os.path.dirname(__file__), "../resources/nodedge_logo.png")
-        )
+        self.icon = IconRegistry.icon("ui.flow_chart")
         self.setWindowIcon(self.icon)
         self.setWindowFlags(Qt.WindowCloseButtonHint | Qt.WindowMinimizeButtonHint)
         self.setWindowModality(Qt.ApplicationModal)

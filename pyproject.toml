@@ -59,10 +59,12 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 include = ["nodedge*"]
-namespaces = false
+namespaces = true
 
 [tool.setuptools.package-data]
-"*" = ["*.qss", "icons/*.svg"]
+"nodedge.qss" = ["*.qss"]
+"nodedge.palette" = ["*.yml"]
+"nodedge.icons" = ["*.svg"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["*.pyc"]

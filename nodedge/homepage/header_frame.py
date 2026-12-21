@@ -41,14 +41,12 @@ class HeaderFrame(QFrame):
 
         self.menuButton = HeaderMenuIconButton(
             self,
-            iconFile="resources/white_icons/menu.png",
-            toggleIconFile="resources/white_icons/chevron_left.png",
+            iconId="ui.menu",
+            toggleIconId="ui.chevron_left",
         )
 
-        self.nodedgeButton = HeaderIconButton(self, text="Nodedge")
-        self.datsButton = HeaderIconButton(
-            self, iconFile="resources/white_icons/line_chart.png", text="Dats"
-        )
+        self.nodedgeButton = HeaderIconButton(self, "ui.flow_chart", text="Nodedge")
+        self.datsButton = HeaderIconButton(self, iconId="ui.line_chart", text="Dats")
 
         self.leftLayout.addWidget(self.menuButton)
         self.leftLayout.addWidget(self.nodedgeButton)
@@ -57,11 +55,10 @@ class HeaderFrame(QFrame):
         self.rightButtons = {}
 
         for buttonName, buttonType in HEADER_ITEMS.items():
-
             if buttonType == "text":
                 button = HeaderTextButton(self, text=buttonName)
             else:
-                button = HeaderIconButton(self, text=buttonName)
+                button = HeaderIconButton(self, "ui.login", text=buttonName)
             self.rightLayout.addWidget(button)
             self.rightButtons.update({buttonName: button})
 

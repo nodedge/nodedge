@@ -5,15 +5,12 @@ from PySide6.QtWidgets import QFrame, QSizePolicy, QSpacerItem, QVBoxLayout
 from nodedge.homepage.menu_button import MenuButton
 
 MENU_ITEMS = {
-    "Home": "homepage.png",
-    # "Search": "search_property.png",
-    "Help": "questions.png",
+    "Home": "ui.home_page",
+    "Help": "ui.questions",
     "Spacer": None,
-    "Settings": "settings.png",
-    "Account": "login.png",
+    "Settings": "ui.settings",
+    "Account": "ui.login",
 }
-
-ICON_PATH = "resources/white_icons/"
 
 OPEN_WIDTH = 250
 
@@ -31,15 +28,12 @@ class LeftMenuWidget(QFrame):
         self.setLayout(self.layout)
 
         self.buttons = {}
-        for text, iconFile in MENU_ITEMS.items():
+        for text, iconId in MENU_ITEMS.items():
             if text == "Spacer":
                 spacer = QSpacerItem(20, 40, QSizePolicy.Minimum, QSizePolicy.Expanding)
                 self.layout.addSpacerItem(spacer)
                 continue
-            iconFile = ICON_PATH + iconFile
-            # logger.info(f"Adding menu item: {text} with icon {iconFile}")
-
-            button = MenuButton(self, iconFile, text)
+            button = MenuButton(self, iconId, text)
             if text == "Home":
                 button.setChecked(True)
             self.layout.addWidget(button)

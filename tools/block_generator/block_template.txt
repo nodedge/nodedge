@@ -7,7 +7,7 @@ from numpy import array
 
 from nodedge.blocks.block import Block
 from nodedge.blocks.block_exception import EvaluationError
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.connector import SocketType
 
 _LOG = logging.getLogger(__name__)
@@ -21,7 +21,6 @@ except NameError:
 
 @registerNode(${op_block_string})
 class ${block_name}Block(Block):
-    icon = f"{BLOCKS_ICONS_PATH}/${icon_filename}.png"
     operationCode = ${op_block_string}
     operationTitle = "${operation_title}"
     contentLabel = "${operation_symbol}"

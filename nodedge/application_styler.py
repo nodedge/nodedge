@@ -17,11 +17,11 @@ from nodedge.utils import loadStyleSheet
 logger = logging.getLogger(__name__)
 
 darkPaletteFilePath = os.path.join(
-    os.path.dirname(__file__), "../resources/palette/dark_palette.yml"
+    os.path.dirname(__file__), "palette/dark_palette.yml"
 ).replace("\\", "/")
 
 lightPaletteFilePath = os.path.join(
-    os.path.dirname(__file__), "../resources/palette/light_palette.yml"
+    os.path.dirname(__file__), "palette/light_palette.yml"
 ).replace("\\", "/")
 
 
@@ -32,7 +32,7 @@ class ApplicationStyler:
     def __init__(self, palette="Dark"):
 
         self.styleSheetFilename = os.path.join(
-            os.path.dirname(__file__), "../resources/qss/nodedge_style.qss"
+            os.path.dirname(__file__), "qss/nodedge_style.qss"
         )
 
         self.setCustomPalette(palette)
@@ -42,8 +42,6 @@ class ApplicationStyler:
         self.timer.setTimerType(Qt.PreciseTimer)
         self.timer.setInterval(500)
         self.timer.timeout.connect(self.checkStylesheet)
-
-        self.palette = "Dark"
 
         logger.debug("Application styler set up.")
         # self.timer.start()

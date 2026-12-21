@@ -28,7 +28,6 @@ class Block(Node):
     A block is node which can be evaluated to produce an output.
     """
 
-    iconPath = ""
     operationTitle = "Undefined"
     operationCode = 0
     contentLabel = ""

@@ -164,6 +164,7 @@ class EditorWindow(QMainWindow):
             "Create new Nodedge model",
             QKeySequence("Ctrl+N"),
             category="File",
+            icon_id="file.new",
         )
 
         self.openAct = self.createAction(
@@ -172,6 +173,7 @@ class EditorWindow(QMainWindow):
             "Open file",
             QKeySequence("Ctrl+O"),
             category="File",
+            icon_id="file.open",
         )
 
         self.saveAct = self.createAction(
@@ -180,6 +182,7 @@ class EditorWindow(QMainWindow):
             "Save file",
             QKeySequence("Ctrl+S"),
             category="File",
+            icon_id="file.save",
         )
 
         self.saveAsAct = self.createAction(
@@ -188,6 +191,7 @@ class EditorWindow(QMainWindow):
             "Save file as...",
             QKeySequence("Ctrl+Shift+S"),
             category="File",
+            icon_id="file.save_as",
         )
 
         self.undoAct = self.createAction(
@@ -196,6 +200,7 @@ class EditorWindow(QMainWindow):
             "Undo last operation",
             QKeySequence("Ctrl+Z"),
             category="Edit",
+            icon_id="edit.undo",
         )
 
         self.redoAct = self.createAction(
@@ -204,6 +209,7 @@ class EditorWindow(QMainWindow):
             "Redo last operation",
             QKeySequence("Ctrl+Shift+Z"),
             category="Edit",
+            icon_id="edit.redo",
         )
 
         self.cutAct = self.createAction(
@@ -212,6 +218,7 @@ class EditorWindow(QMainWindow):
             "Cut selected items",
             QKeySequence("Ctrl+X"),
             category="Edit",
+            icon_id="edit.cut",
         )
 
         self.copyAct = self.createAction(
@@ -220,6 +227,7 @@ class EditorWindow(QMainWindow):
             "Copy selected items",
             QKeySequence("Ctrl+C"),
             category="Edit",
+            icon_id="edit.copy",
         )
 
         self.pasteAct = self.createAction(
@@ -228,6 +236,7 @@ class EditorWindow(QMainWindow):
             "Paste selected items",
             QKeySequence.Paste,
             category="Edit",
+            icon_id="edit.paste",
         )
 
         self.deleteAct = self.createAction(
@@ -236,6 +245,7 @@ class EditorWindow(QMainWindow):
             "Delete selected items",
             QKeySequence("Del"),
             category="Edit",
+            icon_id="edit.delete",
         )
 
         self.fitToViewAct = self.createAction(
@@ -244,6 +254,7 @@ class EditorWindow(QMainWindow):
             "Fit content to view",
             QKeySequence(Qt.Key_Space),
             category="View",
+            icon_id="view.fit",
         )
 
         self.generateCodeAct = self.createAction(
@@ -252,6 +263,7 @@ class EditorWindow(QMainWindow):
             "Generate python code",
             QKeySequence("Ctrl+G"),
             category="Coder",
+            icon_id="block.python",
         )
 
         self.configureSolverAct = self.createAction(
@@ -260,6 +272,7 @@ class EditorWindow(QMainWindow):
             "Configure solver",
             QKeySequence("Ctrl+K"),
             category="Simulation",
+            icon_id="simulation.solver",
         )
 
         self.showCodeAct = self.createAction(
@@ -268,6 +281,7 @@ class EditorWindow(QMainWindow):
             "Show python code",
             QKeySequence("Ctrl+Shift+C"),
             category="Coder",
+            icon_id="block.python",
         )
         self.showCodeAct.setEnabled(False)
 
@@ -277,6 +291,7 @@ class EditorWindow(QMainWindow):
             "Show graph",
             QKeySequence("Ctrl+Shift+G"),
             category="Dats",
+            icon_id="ui.line_chart",
         )
         self.showGraphAct.setEnabled(False)
 
@@ -286,6 +301,7 @@ class EditorWindow(QMainWindow):
             "",
             QKeySequence("Ctrl+Space"),
             category="Coder",
+            icon_id="block.maths",
         )
 
         self.startSimulationAct = self.createAction(
@@ -294,24 +310,24 @@ class EditorWindow(QMainWindow):
             "Start the simulation of the current model",
             QKeySequence("Ctrl+Shift+S"),
             category="Simulation",
+            icon_id="simulation.start",
         )
-        self.startSimulationAct.setIcon(IconRegistry.icon("simulation.start"))
 
         self.stopSimulationAct = self.createAction(
             "Stop simulation",
             self.onStopSim,
             "Stop the running simulation",
             category="Simulation",
+            icon_id="simulation.stop",
         )
-        self.stopSimulationAct.setIcon(IconRegistry.icon("simulation.stop"))
 
         self.pauseSimulationAct = self.createAction(
             "Pause simulation",
             self.onPauseSim,
             "Pause the running simulation",
             category="Simulation",
+            icon_id="simulation.pause",
         )
-        self.pauseSimulationAct.setIcon(IconRegistry.icon("simulation.pause"))
 
         self.takeScreenshotAct = self.createAction(
             "Take screenshot",
@@ -319,6 +335,7 @@ class EditorWindow(QMainWindow):
             "Take a screenshot of the current view",
             QKeySequence("Ctrl+Shift+Space"),
             category="File",
+            icon_id="file.screenshot",
         )
 
         self.helpAct = self.createAction(
@@ -327,6 +344,7 @@ class EditorWindow(QMainWindow):
             "Help",
             QKeySequence("F1"),
             category="Help",
+            icon_id="ui.questions",
         )
 
         self.realTimeEvalAct = self.createAction(
@@ -335,9 +353,9 @@ class EditorWindow(QMainWindow):
             "Evaluate model in real time",
             QKeySequence("Ctrl+Shift+A"),
             category="Simulator",
+            icon_id="simulation.realtime",
         )
         self.realTimeEvalAct.setCheckable(True)
-        self.realTimeEvalAct.setIcon(IconRegistry.icon("simulation.realtime"))
 
     def onRealTimeEval(self, checked: bool) -> None:
         """
@@ -942,6 +960,7 @@ class EditorWindow(QMainWindow):
         shortcut: Union[None, str, QKeySequence, QKeySequence.StandardKey] = None,
         checkable: bool = False,
         category: str = "",
+        icon_id: Optional[str] = None,
     ) -> QAction:
         """
         Create an action for this window and add it to actions list.
@@ -960,6 +979,8 @@ class EditorWindow(QMainWindow):
         :return:
         """
         act = QAction(parent=self, text=name, checkable=checkable)  # type: ignore
+        if icon_id:
+            act.setIcon(IconRegistry.icon(icon_id))
         act.triggered.connect(callback)
 
         if statusTip is not None:

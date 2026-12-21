@@ -23,6 +23,7 @@ from nodedge.connector import Socket
 from nodedge.edge import EdgeType
 from nodedge.editor_widget import EditorWidget
 from nodedge.graphics_view import EdgeDraggingMode
+from nodedge.icon_registry import IconRegistry
 from nodedge.node import Node
 from nodedge.node_tree_widget import NODETREEWIDGET_MIMETYPE
 from nodedge.utils import dumpException
@@ -75,8 +76,8 @@ class MdiWidget(EditorWidget):
 
         for key in keys:
             node: Block = BLOCKS[key]
-            self.nodeActions[node.operationCode] = QAction(  # QIcon(node.icon),
-                node.operationTitle
+            self.nodeActions[node.operationCode] = QAction(
+                IconRegistry.for_block(node), node.operationTitle, self
             )
             libraryTitle = node.libraryTitle
             if libraryTitle not in self.libraryMenus.keys():

@@ -5,7 +5,7 @@ from typing import List
 from numpy import array, square
 
 from nodedge.blocks.block import Block
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.blocks.block_exception import EvaluationError
 from nodedge.connector import SocketType
 
@@ -20,7 +20,6 @@ except NameError:
 
 @registerNode(OP_NODE_NUMPY_SQUARE)
 class NumpySquareBlock(Block):
-    icon = f"{BLOCKS_ICONS_PATH}/square_100.png"
     operationCode = OP_NODE_NUMPY_SQUARE
     operationTitle = "Square"
     contentLabel = ""

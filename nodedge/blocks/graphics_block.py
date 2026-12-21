@@ -1,13 +1,9 @@
-# -*- coding: utf-8 -*-
-import os
-
-from PySide6.QtGui import QImage, QPixmap
-
+"""Graphics representation of a simulation block."""
 from nodedge.graphics_node import GraphicsNode
+from nodedge.icon_registry import IconRegistry
 
 
 class GraphicsBlock(GraphicsNode):
-    # noinspection PyAttributeOutsideInit
     def initSizes(self):
         super().initSizes()
         self.width = 200
@@ -17,25 +13,23 @@ class GraphicsBlock(GraphicsNode):
         self.titleHorizontalPadding = 8.0
         self.titleVerticalPadding = 18.0
 
-    # noinspection PyAttributeOutsideInit
     def initStyle(self):
         super().initStyle()
-        self.icons = QImage(
-            f"{os.path.dirname(__file__)}/../../resources/node_icons/status_icons.png"
-        )
+        self._displayed_status = None
+        self.status_icons = {
+            "ready": IconRegistry.icon("node.status.ready", "#229954"),
+            "dirty": IconRegistry.icon("node.status.dirty", "#b7791f"),
+            "invalid": IconRegistry.icon("node.status.invalid", "#d64545"),
+        }
 
     def paint(self, painter, QStyleOptionGraphicsItem, widget=None):
         super().paint(painter, QStyleOptionGraphicsItem, widget)
-
-        offset = 24.0
-
+        status = "ready"
         if self.node.isDirty:
-            offset = 0.0
+            status = "dirty"
         if self.node.isInvalid:
-            offset = 48.0
-        #
-        # painter.drawImage(
-        #     QRectF(-10.0, -10.0, 24.0, 24.0), self.icons, QRectF(offset, 0, 24.0, 24.0)
-        # )
-
-        self.statusLabel.setPixmap(QPixmap(self.icons).copy(offset, 0, 24.0, 24.0))
+            status = "invalid"
+        if status != self._displayed_status:
+            self.statusLabel.setPixmap(self.status_icons[status].pixmap(20, 20))
+            self.statusLabel.setToolTip(status.capitalize())
+            self._displayed_status = status

@@ -1,11 +1,13 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 
+from PyInstaller.utils.hooks import collect_data_files
+
 a = Analysis(
     ['nodedge\\__main__.py'],
     pathex=[],
     binaries=[],
-    datas=[('resources', 'resources'), ('examples', 'examples')],
+    datas=collect_data_files('nodedge') + [('resources', 'resources'), ('examples', 'examples')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

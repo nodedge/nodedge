@@ -7,3 +7,7 @@ This notice supplements, not replaces, the original license. The derivative is d
 ## Third-party materials
 
 See [license audit](docs/development/license-audit.md) for the preliminary inventory and unresolved distribution obligations. The MIT license does not override third-party license terms. Asset provenance and bundled native libraries require verification before release.
+
+### Interface icons
+
+The SVG files in `nodedge/icons` are an unmodified subset of [lucide-static 0.468.0](https://www.npmjs.com/package/lucide-static/v/0.468.0) by the Lucide Contributors, including portions of Feather by Cole Bemis. See [Lucide ISC](LICENSES/Lucide.txt) and [Feather MIT](LICENSES/Feather.txt). Nodedge applies palette colours at runtime. The mapping is in `nodedge/icon_registry.py`.

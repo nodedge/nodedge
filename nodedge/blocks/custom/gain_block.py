@@ -11,7 +11,6 @@ from nodedge.socket_type import SocketType
 
 @registerNode(OP_NODE_CUSTOM_GAIN)
 class GainBlock(Block):
-    icon = f""
     operationCode = OP_NODE_CUSTOM_GAIN
     operationTitle = "Gain"
     contentLabel = "Gain2"

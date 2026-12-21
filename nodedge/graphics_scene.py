@@ -54,8 +54,9 @@ class GraphicsScene(QGraphicsScene):
         self.initUI()
 
     def updateColors(self):
-        self.initUI()
-        self.drawBackground()
+        self.initStyle()
+        self.setBackgroundBrush(self._colorBackground)
+        self.update()
 
     def initUI(self) -> None:
         """Set up this ``QGraphicsScene``"""

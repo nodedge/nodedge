@@ -14,7 +14,6 @@ from nodedge.socket_type import SocketType
 
 @registerNode(OP_NODE_CUSTOM_PYTHON)
 class PythonBlock(Block):
-    icon = f""
     operationCode = OP_NODE_CUSTOM_PYTHON
     operationTitle = "Python"
     contentLabel = "Python"

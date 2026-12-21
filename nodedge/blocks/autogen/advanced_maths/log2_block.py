@@ -5,7 +5,7 @@ from typing import List
 from numpy import array, log2
 
 from nodedge.blocks.block import Block
-from nodedge.blocks.block_config import BLOCKS_ICONS_PATH, registerNode
+from nodedge.blocks.block_config import registerNode
 from nodedge.blocks.block_exception import EvaluationError
 from nodedge.connector import SocketType
 
@@ -20,7 +20,6 @@ except NameError:
 
 @registerNode(OP_NODE_NUMPY_LOG2)
 class NumpyLog2Block(Block):
-    icon = f"{BLOCKS_ICONS_PATH}/log2_100.png"
     operationCode = OP_NODE_NUMPY_LOG2
     operationTitle = "Logarithm 2"
     contentLabel = ""

@@ -6,7 +6,7 @@ from typing import Any, Callable, List, Optional, cast
 
 from pyqtgraph.console import ConsoleWidget
 from PySide6.QtCore import QPointF, QSignalMapper, QSize, Qt, QTimer, Slot
-from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence, QMouseEvent
+from PySide6.QtGui import QAction, QCloseEvent, QKeySequence, QMouseEvent
 from PySide6.QtWidgets import (
     QDockWidget,
     QFileDialog,
@@ -22,6 +22,7 @@ from nodedge.editor_widget import EditorWidget
 from nodedge.editor_window import EditorWindow
 from nodedge.history_list_widget import HistoryListWidget
 from nodedge.home_menu import HomeMenu, MenuBar
+from nodedge.icon_registry import IconRegistry
 from nodedge.mdi_area import MdiArea
 from nodedge.mdi_widget import MdiWidget
 from nodedge.node_tree_widget import NodeTreeWidget
@@ -75,19 +76,9 @@ class MdiWindow(EditorWindow):
         """
         self.companyName = "Nodedge"
         self.productName = "Nodedge"
-        self.icon = QIcon(
-            os.path.join(os.path.dirname(__file__), "../resources/nodedge_logo.png")
-        )
+        self.icon = IconRegistry.icon("ui.flow_chart")
         self.setWindowIcon(self.icon)
         self.setMinimumSize(QSize(880, 600))
-
-        # self.styleSheetFilename = os.path.join(
-        #     os.path.dirname(__file__), "../resources/qss/nodedge_style.qss"
-        # )
-        # loadStyleSheets(
-        #     # os.path.join(os.path.dirname(__file__), "qss/calculator-dark.qss"),
-        #     self.styleSheetFilename
-        # )
 
         self.setMouseTracking(True)
 
@@ -136,6 +127,7 @@ class MdiWindow(EditorWindow):
             self.mdiArea.closeActiveSubWindow,
             "Close the active window",
             category="File",
+            icon_id="ui.close_window",
         )
 
         self.closeAllAct = self.createAction(
@@ -143,10 +135,12 @@ class MdiWindow(EditorWindow):
             self.mdiArea.closeAllSubWindows,
             "Close all the windows",
             category="File",
+            icon_id="file.close_all",
         )
 
         self.tileAct = self.createAction(
-            "&Tile", self.mdiArea.tileSubWindows, "Tile the windows", category="View"
+            "&Tile", self.mdiArea.tileSubWindows, "Tile the windows", category="View",
+            icon_id="view.tile",
         )
 
         self.cascadeAct = self.createAction(
@@ -154,6 +148,7 @@ class MdiWindow(EditorWindow):
             self.mdiArea.cascadeSubWindows,
             "Cascade the windows",
             category="View",
+            icon_id="ui.restore",
         )
 
         self.hideToolbarAct = self.createAction(
@@ -162,6 +157,7 @@ class MdiWindow(EditorWindow):
             "Hide toolbars",
             QKeySequence("Ctrl+T"),
             category="View",
+            icon_id="view.toolbar",
         )
 
         self.nextAct = self.createAction(
@@ -170,6 +166,7 @@ class MdiWindow(EditorWindow):
             "Move the focus to the next window",
             QKeySequence.NextChild,
             category="View",
+            icon_id="view.next",
         )
 
         # noinspection SpellCheckingInspection
@@ -179,6 +176,7 @@ class MdiWindow(EditorWindow):
             "Move the focus to the previous window",
             QKeySequence.PreviousChild,
             category="View",
+            icon_id="view.previous",
         )
 
         # TODO: Implement zoomInAct
@@ -190,6 +188,7 @@ class MdiWindow(EditorWindow):
             "Enable/Disable the node libraries",
             QKeySequence("ctrl+alt+n"),
             category="Help",
+            icon_id="view.nodes",
         )
 
         self.nodeToolbarAct.setCheckable(True)
@@ -204,6 +203,7 @@ class MdiWindow(EditorWindow):
             "Show information about Nodedge",
             QKeySequence("Ctrl+H"),
             category="Help",
+            icon_id="ui.about",
         )
 
         self.debugAct = self.createAction(
@@ -213,6 +213,7 @@ class MdiWindow(EditorWindow):
             QKeySequence("ctrl+shift+d"),
             checkable=True,
             category="Help",
+            icon_id="ui.debug",
         )
 
         self.showDialogActionsAct = self.createAction(
@@ -221,6 +222,7 @@ class MdiWindow(EditorWindow):
             "Show available actions",
             QKeySequence("ctrl+shift+a"),
             category="Help",
+            icon_id="ui.actions",
         )
 
         self.addCommentElementAct = self.createAction(
@@ -229,6 +231,7 @@ class MdiWindow(EditorWindow):
             "Add comment element in current model",
             QKeySequence("Ctrl+Alt+C"),
             category="Edit",
+            icon_id="edit.comment",
         )
 
     def evaluateAllNodes(self):
@@ -308,7 +311,6 @@ class MdiWindow(EditorWindow):
 
     # noinspection PyAttributeOutsideInit
     def createHomeMenu(self):
-        # QIcon("../resources/white_icons/home_page.png")
         self.homeMenu = HomeMenu(self)
         self.menuBar().addMenu(self.homeMenu)
 
@@ -444,7 +446,7 @@ class MdiWindow(EditorWindow):
         subWindow = self.mdiArea.addSubWindow(editor)
         self.mdiArea.setActiveSubWindow(subWindow)
 
-        icon = QIcon(".")
+        icon = IconRegistry.icon("ui.flow_chart")
         subWindow.setWindowIcon(icon)
         editor.scene.history.addHistoryModifiedListener(self.updateEditMenu)
         editor.scene.history.addHistoryModifiedListener(self.historyListWidget.update)
